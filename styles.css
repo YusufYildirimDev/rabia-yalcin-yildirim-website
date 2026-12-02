@@ -1451,52 +1451,6 @@ textarea.form-control {
   flex-wrap: wrap;
 }
 
-/* Live Google Calendar Appointment Schedule Embed */
-.calendar-tab-switcher {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  background: var(--bg-cream);
-  padding: 0.35rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(36, 77, 61, 0.15);
-}
-
-.calendar-tab-btn {
-  flex: 1;
-  padding: 0.6rem 1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--text-muted);
-  border: none;
-  transition: var(--transition);
-}
-
-.calendar-tab-btn.active {
-  background: var(--primary-sage);
-  color: #ffffff;
-  box-shadow: var(--shadow-sm);
-}
-
-.calendar-iframe-wrapper {
-  width: 100%;
-  height: 520px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(36, 77, 61, 0.15);
-  box-shadow: var(--shadow-sm);
-}
-
-.calendar-iframe-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
 /* Mobile Responsiveness Rules (Strict Mobile Menu Toggle) */
 @media (max-width: 992px) {
   .hero {

@@ -41,37 +41,8 @@ export function initAppointmentWizard() {
 
   // Inject full wizard HTML dynamically into wizardContainer
   wizardContainer.innerHTML = `
-    <!-- Top Mode Switcher: Google Live Calendar vs Quick Wizard -->
-    <div class="calendar-tab-switcher">
-      <button class="calendar-tab-btn active" id="tab-btn-live-calendar">
-        <i data-lucide="calendar" style="width: 14px; display: inline;"></i> Google Canlı Takvim (Boş Saatlerim)
-      </button>
-      <button class="calendar-tab-btn" id="tab-btn-quick-wizard">
-        <i data-lucide="sparkles" style="width: 14px; display: inline;"></i> Hızlı Sihirbaz Formu
-      </button>
-    </div>
-
-    <!-- Live Google Calendar Appointment Schedule Widget View -->
-    <div id="live-calendar-view" style="display: block;">
-      <div style="text-align: center; margin-bottom: 1.2rem;">
-        <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--primary-sage-dark);">Canlı Müsaitlik Takvimi</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">Aşağıdaki takvim doğrudan Google Takvim hesabımla senkronizedir. Sadece müsait seçtiğim boş saatler görünür.</p>
-      </div>
-
-      <div class="calendar-iframe-wrapper">
-        <iframe src="https://calendar.google.com/calendar/embed?src=tr.turkish%23holiday%40group.v.calendar.google.com&ctz=Europe%2FIstanbul" title="Google Takvim Canlı Müsaitlik Saatleri"></iframe>
-      </div>
-
-      <div style="background: var(--bg-cream); padding: 1rem 1.2rem; border-radius: var(--radius-md); border: 1px solid rgba(36, 77, 61, 0.12); margin-top: 1.2rem; font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;">
-        <div>
-          <i data-lucide="info" style="width: 16px; color: var(--primary-sage); display: inline-block; vertical-align: middle;"></i>
-          <span>Google Takviminizde randevu programı bağlantınızı (Appointment Schedule URL) oluşturduktan sonra bu takvim alanında müşterileriniz sadece boş saatlerinizi görecek ve rezervasyon yapacaktır.</span>
-        </div>
-      </div>
-    </div>
-
     <!-- Wizard View Container -->
-    <div id="quick-wizard-view" style="display: none;">
+    <div id="quick-wizard-view">
       <!-- Wizard Steps Indicator Header -->
       <div class="wizard-steps">
         <div class="step-indicator active" id="ind-1">1</div>
@@ -230,26 +201,6 @@ export function initAppointmentWizard() {
   `;
 
   if (window.lucide) lucide.createIcons();
-
-  // Tab Switcher Triggers
-  const liveTabBtn = document.getElementById('tab-btn-live-calendar');
-  const wizardTabBtn = document.getElementById('tab-btn-quick-wizard');
-  const liveView = document.getElementById('live-calendar-view');
-  const wizardView = document.getElementById('quick-wizard-view');
-
-  liveTabBtn?.addEventListener('click', () => {
-    liveTabBtn.classList.add('active');
-    wizardTabBtn.classList.remove('active');
-    if (liveView) liveView.style.display = 'block';
-    if (wizardView) wizardView.style.display = 'none';
-  });
-
-  wizardTabBtn?.addEventListener('click', () => {
-    wizardTabBtn.classList.add('active');
-    liveTabBtn.classList.remove('active');
-    if (wizardView) wizardView.style.display = 'block';
-    if (liveView) liveView.style.display = 'none';
-  });
 
   // Navigation Logic
   function showStep(stepNum) {

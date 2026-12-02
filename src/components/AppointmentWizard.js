@@ -176,7 +176,7 @@ export function initAppointmentWizard() {
         </div>
 
         <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary-sage-dark);">Randevu Talebiniz Alındı!</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Randevu bilgilerinizi aşağıdaki buton aracılığıyla WhatsApp üzerinden ileterek onay sürecini tamamlayabilirsiniz.</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Randevu bilgilerinizi WhatsApp üzerinden iletebilir veya doğrudan telefon ile arayarak onay sürecini tamamlayabilirsiniz.</p>
 
         <div id="booking-summary-box" style="background: var(--bg-cream); padding: 1.3rem; border-radius: var(--radius-md); border: 1px solid rgba(36, 77, 61, 0.15); text-align: left; margin-bottom: 1.8rem; font-size: 0.92rem; line-height: 1.6;"></div>
 
@@ -184,6 +184,11 @@ export function initAppointmentWizard() {
           <a id="send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; font-size: 0.92rem;">
             <i data-lucide="message-square"></i>
             <span>WhatsApp İle Bildir</span>
+          </a>
+
+          <a id="call-phone-btn" href="tel:+905395535593" class="btn btn-secondary" style="width: 100%; font-size: 0.92rem;">
+            <i data-lucide="phone"></i>
+            <span>Telefon İle Ara (+90 539 553 55 93)</span>
           </a>
         </div>
       </div>

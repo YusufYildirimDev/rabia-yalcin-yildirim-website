@@ -1,12 +1,13 @@
 export const bookingState = {
-  service: 'Bireysel Danışmanlık',
-  format: 'Online Görüşme',
+  service: 'Bireysel Terapi',
+  mode: 'online',
   date: '',
   time: '10:00',
-  fullName: '',
+  name: '',
   phone: '',
   email: '',
-  note: ''
+  note: '',
+  refCode: ''
 };
 
 export function generateRefCode() {

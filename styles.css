@@ -1147,8 +1147,45 @@ textarea.form-control {
 .wizard-steps {
   display: flex;
   justify-content: space-between;
+  margin-top: 1.25rem;
   margin-bottom: 2rem;
   position: relative;
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.form-feedback-error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.form-feedback-success {
+  background: var(--primary-sage-light);
+  color: var(--primary-sage-dark);
+  border: 1px solid rgba(36, 77, 61, 0.2);
+}
+
+.form-feedback-warn {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.spin-icon {
+  animation: rabiaSpin 1s linear infinite;
+}
+
+@keyframes rabiaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .wizard-steps::before {

@@ -1582,9 +1582,12 @@ textarea.form-control {
   text-decoration: none;
   box-shadow: 0 8px 24px rgba(29, 46, 38, 0.18);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  animation: floatingContactShake 5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .floating-contact-btn:hover {
+  animation: none;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(29, 46, 38, 0.24);
   color: #ffffff;
@@ -1597,6 +1600,11 @@ textarea.form-control {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
+  animation: floatingIconWiggle 5s ease-in-out infinite;
+}
+
+.floating-contact-btn:hover .floating-contact-icon {
+  animation: none;
 }
 
 .floating-contact-call {
@@ -1609,10 +1617,58 @@ textarea.form-control {
 
 .floating-contact-whatsapp {
   background-color: #25D366;
+  animation-delay: 0.18s;
+}
+
+.floating-contact-whatsapp .floating-contact-icon {
+  animation-delay: 0.18s;
 }
 
 .floating-contact-whatsapp:hover {
   background-color: #1EBE5B;
+}
+
+@keyframes floatingContactShake {
+  0%, 84%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  87% {
+    transform: translate3d(-4px, 0, 0) scale(1.05);
+  }
+  90% {
+    transform: translate3d(4px, 0, 0) scale(1.05);
+  }
+  93% {
+    transform: translate3d(-3px, 0, 0) scale(1.03);
+  }
+  96% {
+    transform: translate3d(2px, 0, 0) scale(1.01);
+  }
+}
+
+@keyframes floatingIconWiggle {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  87% {
+    transform: rotate(-14deg);
+  }
+  90% {
+    transform: rotate(14deg);
+  }
+  93% {
+    transform: rotate(-10deg);
+  }
+  96% {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact-btn,
+  .floating-contact-icon {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {

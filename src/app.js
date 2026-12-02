@@ -2,7 +2,7 @@ import { initNavbar } from './components/Navbar.js';
 import { initServices } from './components/Services.js';
 import { initBlog } from './components/Blog.js';
 import { initVideos } from './components/Videos.js';
-import { initAppointmentWizard } from './components/AppointmentWizard.js';
+import { initAppointmentWizard } from './components/AppointmentWizard.js?v=3';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Lucide Icons

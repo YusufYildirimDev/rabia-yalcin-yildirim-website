@@ -1,6 +1,6 @@
 import { openModal, closeModal, closeAllModals } from '../utils/modal.js';
 import { bookingState, generateRefCode } from '../utils/state.js';
-import { generateGoogleCalendarUrl, downloadIcsFile, generateWhatsAppUrl } from '../utils/calendarHelper.js';
+import { generateWhatsAppUrl } from '../utils/calendarHelper.js';
 
 export function initAppointmentWizard() {
   const modalId = 'appointment-modal';
@@ -169,29 +169,19 @@ export function initAppointmentWizard() {
         </div>
       </div>
 
-      <!-- Step 5: Confirmation Hub with Google Calendar & iCal Export -->
+      <!-- Step 5: Confirmation Hub with WhatsApp Notification -->
       <div class="wizard-step-content" id="step-confirm" style="display: none; text-align: center;">
         <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary-sage-light); color: var(--primary-sage); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.2rem;">
           <i data-lucide="check-circle-2"></i>
         </div>
 
         <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary-sage-dark);">Randevu Talebiniz Alındı!</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Takviminize ekleyerek seansı unutmayabilir ve Google Takvim üzerinden onaylayabilirsiniz.</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Randevu bilgilerinizi aşağıdaki buton aracılığıyla WhatsApp üzerinden ileterek onay sürecini tamamlayabilirsiniz.</p>
 
         <div id="booking-summary-box" style="background: var(--bg-cream); padding: 1.3rem; border-radius: var(--radius-md); border: 1px solid rgba(36, 77, 61, 0.15); text-align: left; margin-bottom: 1.8rem; font-size: 0.92rem; line-height: 1.6;"></div>
 
         <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-          <a id="add-google-calendar-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; font-size: 0.92rem;">
-            <i data-lucide="calendar-plus"></i>
-            <span>Google Takvime Ekle & Onayla</span>
-          </a>
-
-          <button id="download-ical-btn" class="btn btn-secondary" style="width: 100%; font-size: 0.92rem;">
-            <i data-lucide="download"></i>
-            <span>Apple / Outlook Takvime Ekle (.ics)</span>
-          </button>
-
-          <a id="send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta" style="width: 100%; font-size: 0.92rem;">
+          <a id="send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; font-size: 0.92rem;">
             <i data-lucide="message-square"></i>
             <span>WhatsApp İle Bildir</span>
           </a>
@@ -270,7 +260,7 @@ export function initAppointmentWizard() {
   });
   document.getElementById('backto-step-3')?.addEventListener('click', () => showStep(3));
 
-  // Finish Booking Confirmation & Google Calendar Generation
+  // Finish Booking Confirmation & WhatsApp Notification
   document.getElementById('finish-booking')?.addEventListener('click', () => {
     const nameInput = document.getElementById('client-fullname');
     const phoneInput = document.getElementById('client-phone');
@@ -300,20 +290,11 @@ export function initAppointmentWizard() {
       `;
     }
 
-    // Attach Google Calendar & iCal & WhatsApp Links
-    const googleBtn = document.getElementById('add-google-calendar-btn');
-    if (googleBtn) {
-      googleBtn.href = generateGoogleCalendarUrl(bookingState);
-    }
-
+    // Attach WhatsApp Link
     const whatsappBtn = document.getElementById('send-whatsapp-btn');
     if (whatsappBtn) {
       whatsappBtn.href = generateWhatsAppUrl(bookingState);
     }
-
-    document.getElementById('download-ical-btn')?.addEventListener('click', () => {
-      downloadIcsFile(bookingState);
-    });
 
     document.querySelectorAll('.wizard-step-content').forEach(el => el.style.display = 'none');
     const confirmEl = document.getElementById('step-confirm');

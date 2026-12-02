@@ -1,6 +1,6 @@
 import { openModal, closeModal, closeAllModals } from '../utils/modal.js';
 import { bookingState, generateRefCode } from '../utils/state.js';
-import { generateWhatsAppUrl } from '../utils/calendarHelper.js';
+import { generateWhatsAppUrl } from '../utils/whatsappHelper.js';
 
 export function initAppointmentWizard() {
   const modalId = 'appointment-modal';

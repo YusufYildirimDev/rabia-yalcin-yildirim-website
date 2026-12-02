@@ -2,7 +2,8 @@ import { initNavbar } from './components/Navbar.js';
 import { initServices } from './components/Services.js';
 import { initBlog } from './components/Blog.js';
 import { initVideos } from './components/Videos.js';
-import { initAppointmentWizard } from './components/AppointmentWizard.js?v=4';
+import { initAppointmentWizard } from './components/AppointmentWizard.js?v=5';
+import { initFloatingContact } from './components/FloatingContact.js?v=5';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Lucide Icons
@@ -21,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   initBlog();
   initVideos();
+  initFloatingContact();
 
   // Global Event Listener for any "Randevu Al" / "Danışmanlık Seansı Alın" buttons across all pages
   document.addEventListener('click', (e) => {
